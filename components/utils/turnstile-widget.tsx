@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useTheme } from "@/app/context/theme-context";
+import { useCallback, useEffect, useRef } from "react";
 
 type TurnstileApi = {
     render: (
@@ -86,47 +87,62 @@ export default function TurnstileWidget({
     onTokenChange,
     onError,
 }: TurnstileWidgetProps) {
+    const { theme } = useTheme();
     const containerRef = useRef<HTMLDivElement | null>(null);
     const widgetIdRef = useRef<string | null>(null);
+    const hasTokenRef = useRef(false);
+    const renderedThemeRef = useRef(theme);
+    const themeRef = useRef(theme);
     const onTokenChangeRef = useRef(onTokenChange);
     const onErrorRef = useRef(onError);
 
     useEffect(() => {
+        themeRef.current = theme;
         onTokenChangeRef.current = onTokenChange;
         onErrorRef.current = onError;
-    }, [onTokenChange, onError]);
+    }, [theme, onTokenChange, onError]);
+
+    const renderWidget = useCallback(
+        (widgetTheme: "light" | "dark") => {
+            if (!containerRef.current || !window.turnstile) {
+                return;
+            }
+            renderedThemeRef.current = widgetTheme;
+            widgetIdRef.current = window.turnstile.render(
+                containerRef.current,
+                {
+                    sitekey: siteKey,
+                    theme: widgetTheme,
+                    callback: (token) => {
+                        hasTokenRef.current = true;
+                        onTokenChangeRef.current(token);
+                    },
+                    "expired-callback": () => {
+                        hasTokenRef.current = false;
+                        onTokenChangeRef.current("");
+                    },
+                    "error-callback": () => {
+                        hasTokenRef.current = false;
+                        onTokenChangeRef.current("");
+                        onErrorRef.current?.(
+                            "Verification challenge failed to load. Please refresh and try again."
+                        );
+                    },
+                }
+            );
+        },
+        [siteKey]
+    );
 
     useEffect(() => {
         let cancelled = false;
 
         loadTurnstileScript()
             .then(() => {
-                if (
-                    cancelled ||
-                    !containerRef.current ||
-                    !window.turnstile ||
-                    widgetIdRef.current !== null
-                ) {
+                if (cancelled || widgetIdRef.current !== null) {
                     return;
                 }
-
-                const isDark =
-                    document.documentElement.classList.contains("dark");
-                widgetIdRef.current = window.turnstile.render(
-                    containerRef.current,
-                    {
-                        sitekey: siteKey,
-                        theme: isDark ? "dark" : "light",
-                        callback: (token) => onTokenChangeRef.current(token),
-                        "expired-callback": () => onTokenChangeRef.current(""),
-                        "error-callback": () => {
-                            onTokenChangeRef.current("");
-                            onErrorRef.current?.(
-                                "Verification challenge failed to load. Please refresh and try again."
-                            );
-                        },
-                    }
-                );
+                renderWidget(themeRef.current);
             })
             .catch(() => {
                 if (!cancelled) {
@@ -141,15 +157,39 @@ export default function TurnstileWidget({
             if (widgetIdRef.current !== null && window.turnstile) {
                 window.turnstile.remove(widgetIdRef.current);
                 widgetIdRef.current = null;
+                hasTokenRef.current = false;
+                onTokenChangeRef.current("");
             }
         };
-    }, [siteKey]);
+    }, [renderWidget]);
+
+    useEffect(() => {
+        if (
+            widgetIdRef.current === null ||
+            !window.turnstile ||
+            hasTokenRef.current ||
+            renderedThemeRef.current === theme
+        ) {
+            return;
+        }
+
+        window.turnstile.remove(widgetIdRef.current);
+        widgetIdRef.current = null;
+        renderWidget(theme);
+    }, [theme, renderWidget]);
 
     useEffect(() => {
         if (resetKey > 0 && widgetIdRef.current !== null && window.turnstile) {
-            window.turnstile.reset(widgetIdRef.current);
+            hasTokenRef.current = false;
+            if (renderedThemeRef.current !== themeRef.current) {
+                window.turnstile.remove(widgetIdRef.current);
+                widgetIdRef.current = null;
+                renderWidget(themeRef.current);
+            } else {
+                window.turnstile.reset(widgetIdRef.current);
+            }
         }
-    }, [resetKey]);
+    }, [resetKey, renderWidget]);
 
     return <div ref={containerRef} className="min-h-[65px]" />;
 }

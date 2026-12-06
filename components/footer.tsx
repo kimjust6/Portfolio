@@ -72,6 +72,11 @@ const Footer = () => {
                                     <Link
                                         href={href}
                                         target={target}
+                                        rel={
+                                            target === "_blank"
+                                                ? "noopener noreferrer"
+                                                : undefined
+                                        }
                                         aria-label={label}
                                         className="transition-transform hover:scale-110"
                                     >

@@ -9,8 +9,10 @@ const ThemeToggle = () => {
 
     return (
         <button
+            type="button"
             onClick={toggleTheme}
             aria-label="Toggle theme"
+            aria-pressed={isDark}
             className={`
                 relative flex h-7 w-13 cursor-pointer items-center rounded-full border px-1
                 transition-colors duration-300

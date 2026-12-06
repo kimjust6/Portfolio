@@ -24,9 +24,19 @@ export async function POST(req: NextRequest) {
 
     try {
         const body = await req.json().catch(() => ({}));
-        const { password } = body;
+        const password =
+            body && typeof body === "object"
+                ? (body as Record<string, unknown>).password
+                : undefined;
 
-        if (!password || !verifyCvPassword(password)) {
+        if (typeof password !== "string" || !password.trim()) {
+            return NextResponse.json(
+                { error: "Password is required." },
+                { status: 400 }
+            );
+        }
+
+        if (!verifyCvPassword(password)) {
             return NextResponse.json(
                 { error: "Incorrect password. Please try again." },
                 { status: 401 }

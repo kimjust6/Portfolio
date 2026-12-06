@@ -29,14 +29,6 @@ html {
     }
 }
 
-input:valid {
-    @apply bg-gray-50 dark:bg-gray-700;
-}
-
-textarea:valid {
-    @apply bg-gray-50 dark:bg-gray-700;
-}
-
 html:not(.dark) .background {
     /* backdrop-filter: blur(6px); */
     background: linear-gradient(

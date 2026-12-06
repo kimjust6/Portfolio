@@ -15,7 +15,7 @@ export function verifyCvPassword(
     input: string,
     expected = process.env.CV_PASSWORD
 ): boolean {
-    if (!input || !expected) return false;
+    if (typeof input !== "string" || !input || !expected) return false;
     const inputTrimmed = input.trim();
     const targetTrimmed = expected.trim();
     if (inputTrimmed.length !== targetTrimmed.length) {

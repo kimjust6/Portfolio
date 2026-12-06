@@ -80,8 +80,12 @@ const sendEmail = async ({
             html: formatted.html,
         });
     } catch (error: unknown) {
+        console.error("Failed to send contact email:", error);
         return {
-            error: getErrorHandler(error),
+            error:
+                process.env.NODE_ENV === "production"
+                    ? "Failed to send message. Please try again later."
+                    : getErrorHandler(error),
         };
     }
 };
