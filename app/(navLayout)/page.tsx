@@ -24,7 +24,11 @@ export default function Home() {
                 <Divider />
                 <Projects />
                 <Divider />
-                <Contact />
+                <Contact
+                    turnstileSiteKey={
+                        process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+                    }
+                />
             </main>
         </AnimatePresenceWrapper>
     );

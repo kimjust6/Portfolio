@@ -13,6 +13,12 @@ describe("validateContactInput", () => {
         assert.ok(validateContactInput("not-an-email", "Hello"));
         assert.ok(validateContactInput("a@b.com", "   "));
     });
+
+    it("validates sender name when provided", () => {
+        assert.equal(validateContactInput("a@b.com", "Hello!", "Justin"), null);
+        assert.ok(validateContactInput("a@b.com", "Hello!", "   "));
+        assert.ok(validateContactInput("a@b.com", "Hello!", "a".repeat(101)));
+    });
 });
 
 describe("createRateLimiter", () => {

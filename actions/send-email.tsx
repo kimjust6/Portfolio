@@ -1,8 +1,18 @@
 "use server";
 
 import getErrorHandler from "@/components/utils/errorHandler";
-import { sendContactEmail, validateContactInput } from "@/lib/mail";
+import {
+    type ClientSystemAnalytics,
+    extractServerAnalytics,
+    sanitizeClientAnalytics,
+} from "@/lib/contact-analytics";
+import {
+    formatContactEmail,
+    sendContactEmail,
+    validateContactInput,
+} from "@/lib/mail";
 import { createRateLimiter, getClientIp } from "@/lib/rate-limit";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 import { headers } from "next/headers";
 
 const contactRateLimiter = createRateLimiter({
@@ -10,22 +20,64 @@ const contactRateLimiter = createRateLimiter({
     maxRequests: 5,
 });
 
-const sendEmail = async (email: string, message: string) => {
+export type SendEmailInput = {
+    name: string;
+    email: string;
+    message: string;
+    clientAnalytics?: ClientSystemAnalytics;
+    turnstileToken?: string;
+};
+
+const sendEmail = async ({
+    name,
+    email,
+    message,
+    clientAnalytics,
+    turnstileToken,
+}: SendEmailInput) => {
     const reqHeaders = await headers();
-    const { allowed } = contactRateLimiter(getClientIp(reqHeaders));
+    const clientIp = getClientIp(reqHeaders);
+    const { allowed } = contactRateLimiter(clientIp);
     if (!allowed) {
         return { error: "Too many requests. Please try again later." };
     }
 
-    const validationError = validateContactInput(email, message);
+    const turnstileResult = await verifyTurnstileToken({
+        token: turnstileToken,
+        remoteIp: clientIp,
+    });
+    if (!turnstileResult.success) {
+        return {
+            error: "Bot verification failed. Please complete the challenge and try again.",
+        };
+    }
+
+    const validationError = validateContactInput(email, message, name);
     if (validationError) {
         return { error: validationError };
     }
 
+    const trimmedEmail = email.trim();
+    const trimmedName = name.trim();
+    const trimmedMessage = message.trim();
+
+    const formatted = formatContactEmail({
+        message: trimmedMessage,
+        metadata: {
+            senderName: trimmedName,
+            senderEmail: trimmedEmail,
+            receivedAtIso: new Date().toISOString(),
+            client: sanitizeClientAnalytics(clientAnalytics),
+            server: extractServerAnalytics(reqHeaders),
+        },
+    });
+
     try {
         await sendContactEmail({
-            replyTo: email.trim(),
-            text: message.trim(),
+            replyTo: trimmedEmail,
+            subject: formatted.subject,
+            text: formatted.text,
+            html: formatted.html,
         });
     } catch (error: unknown) {
         return {

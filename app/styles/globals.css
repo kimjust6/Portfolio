@@ -8,7 +8,7 @@ html {
 }
 
 .button_primary {
-    @apply flex w-44 cursor-pointer items-center justify-center gap-3 rounded-lg border border-zinc-400 bg-zinc-800 px-4 py-2 text-zinc-50 shadow-md shadow-gray-300 select-none hover:bg-zinc-900 disabled:cursor-default disabled:bg-zinc-800 disabled:opacity-70 sm:w-fit dark:border-gray-100 dark:bg-yellow-200 dark:text-gray-950 dark:shadow-none dark:hover:bg-yellow-300;
+    @apply flex w-44 cursor-pointer items-center justify-center gap-3 rounded-lg border border-zinc-400 bg-zinc-800 px-4 py-2 text-zinc-50 shadow-md shadow-gray-300 select-none hover:bg-zinc-900 disabled:cursor-default disabled:bg-zinc-800 disabled:opacity-70 sm:w-fit dark:border-gray-100 dark:bg-yellow-200 dark:text-gray-950 dark:shadow-none dark:hover:bg-yellow-300 dark:disabled:bg-yellow-200 dark:disabled:text-gray-950;
 }
 
 .button_secondary {
