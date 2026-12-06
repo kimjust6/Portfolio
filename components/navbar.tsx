@@ -3,23 +3,13 @@
 import { useActiveSection } from "@/app/context/active-section-context";
 import { links } from "@/lib/data";
 import clsx from "clsx";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { useState } from "react";
 import ThemeToggle from "./theme-toggle";
 
 const Navigation = () => {
     const { activeSection, setActiveSection, setTimeOfLastClick } =
         useActiveSection();
-    const [isOnTop, setIsOnTop] = useState(true);
-    const { scrollY } = useScroll();
-    useMotionValueEvent(scrollY, "change", (latest) => {
-        if (latest > 150) {
-            setIsOnTop(false);
-        } else {
-            setIsOnTop(true);
-        }
-    });
 
     return (
         <nav className="flex w-screen flex-row justify-center">
@@ -31,48 +21,50 @@ const Navigation = () => {
                 >
                     <ThemeToggle />
                 </motion.span>
-                {links.map((link) => {
-                    return (
-                        <motion.li
-                            key={link.name}
-                            className="relative flex items-center justify-center"
-                            initial={{ y: -100, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                        >
-                            <Link
-                                href={link.hash}
-                                data-text={link.name}
-                                className={clsx(
-                                    "my_navbar text-zinc-9500 data-text-title mx-2 py-1 text-gray-700 opacity-100 transition-all select-none hover:font-semibold dark:text-gray-50",
-                                    {
-                                        "font-semibold text-gray-950":
-                                            activeSection === link.name,
-                                    }
-                                )}
-                                onClick={() => {
-                                    setActiveSection(link.name);
-                                    const time = Date.now();
-                                    setTimeOfLastClick(time);
-                                }}
+                <ul className="flex flex-wrap items-center justify-center gap-1">
+                    {links.map((link) => {
+                        return (
+                            <motion.li
+                                key={link.name}
+                                className="relative flex items-center justify-center"
+                                initial={{ y: -100, opacity: 0 }}
+                                animate={{ y: 0, opacity: 1 }}
                             >
-                                {link.name}
+                                <Link
+                                    href={link.hash}
+                                    data-text={link.name}
+                                    className={clsx(
+                                        "my_navbar mx-2 py-1 text-gray-700 opacity-100 transition-all select-none hover:font-semibold dark:text-gray-50",
+                                        {
+                                            "font-semibold text-gray-950":
+                                                activeSection === link.name,
+                                        }
+                                    )}
+                                    onClick={() => {
+                                        setActiveSection(link.name);
+                                        const time = Date.now();
+                                        setTimeOfLastClick(time);
+                                    }}
+                                >
+                                    {link.name}
 
-                                {link.name === activeSection && (
-                                    <motion.div
-                                        layoutId="pill"
-                                        transition={{
-                                            type: "spring",
-                                            stiffness: 380,
-                                            duration: 1,
-                                            damping: 30,
-                                        }}
-                                        className="absolute inset-0 -z-10 rounded-lg border border-gray-600 bg-amber-100 dark:bg-gray-900 dark:text-yellow-200"
-                                    ></motion.div>
-                                )}
-                            </Link>
-                        </motion.li>
-                    );
-                })}
+                                    {link.name === activeSection && (
+                                        <motion.div
+                                            layoutId="pill"
+                                            transition={{
+                                                type: "spring",
+                                                stiffness: 380,
+                                                duration: 1,
+                                                damping: 30,
+                                            }}
+                                            className="absolute inset-0 -z-10 rounded-lg border border-gray-600 bg-amber-100 dark:bg-gray-900 dark:text-yellow-200"
+                                        ></motion.div>
+                                    )}
+                                </Link>
+                            </motion.li>
+                        );
+                    })}
+                </ul>
                 <motion.span
                     className="hidden lg:flex"
                     initial={{ y: -100, opacity: 0 }}
