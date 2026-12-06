@@ -23,6 +23,7 @@ const LEGACY_RESUME_PATHS = [
 const nextConfig = {
     images: {
         remotePatterns: [{ protocol: "https", hostname: "i.imgur.com" }],
+        formats: ["image/avif", "image/webp"],
     },
     outputFileTracingIncludes: {
         "/api/cv": ["./private/**/*"],
