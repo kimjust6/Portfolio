@@ -12,16 +12,16 @@ export const links = [
         hash: "#experience",
     },
     {
-        name: "Education",
-        hash: "#education",
-    },
-    {
         name: "Skills",
         hash: "#skills",
     },
     {
         name: "Projects",
         hash: "#projects",
+    },
+    {
+        name: "Education",
+        hash: "#education",
     },
     {
         name: "Contact",

@@ -3,12 +3,19 @@ import { personJsonLd, siteMetadata } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import ThemeContextProvider from "./context/theme-context";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = siteMetadata;
+
+const themeInitScript = `
+try {
+    var theme = localStorage.getItem('theme');
+    var isDark = theme === 'dark' || (theme !== 'light' && !window.matchMedia('(prefers-color-scheme: light)').matches);
+    document.documentElement.classList.toggle('dark', isDark);
+} catch (err) {}
+`;
 
 export default function RootLayout({
     children,
@@ -16,8 +23,13 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+        <html lang="en" className="scroll-smooth" suppressHydrationWarning>
             <head>
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: themeInitScript,
+                    }}
+                />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
@@ -28,19 +40,6 @@ export default function RootLayout({
             <body
                 className={`${inter.className} text-gray-950 background no-scrollbar dark:background-dark dark:text-opacity-95 overflow-y-scroll transition-colors dark:bg-gray-950 dark:bg-gradient-to-r dark:bg-auto dark:text-gray-50 relative`}
             >
-                <Script id="theme-init" strategy="beforeInteractive">
-                    {`
-                    try {
-                        document.documentElement.classList.toggle(
-                        'dark',
-                        localStorage.getItem('theme') === 'dark' ||
-                        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)
-                        );
-                    } catch (err) {
-                        console.error('Theme initialization failed', err);
-                    }
-                    `}
-                </Script>
                 <div
                     className="absolute inset-0 z-0 pointer-events-none hidden dark:block"
                     style={{

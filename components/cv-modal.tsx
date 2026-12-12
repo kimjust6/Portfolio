@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { BsDownload, BsEye, BsEyeSlash, BsLock, BsX } from "react-icons/bs";
 import { AiOutlineLoading } from "react-icons/ai";
 import { downloadCv } from "@/lib/download-cv";

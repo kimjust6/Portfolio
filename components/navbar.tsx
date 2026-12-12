@@ -3,7 +3,7 @@
 import { useActiveSection } from "@/app/context/active-section-context";
 import { links } from "@/lib/data";
 import clsx from "clsx";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Link from "next/link";
 import ThemeToggle from "./theme-toggle";
 

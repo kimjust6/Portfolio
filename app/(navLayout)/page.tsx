@@ -18,11 +18,11 @@ export default function Home() {
                 <Divider />
                 <Experience />
                 <Divider />
-                <Education />
-                <Divider />
                 <Skills />
                 <Divider />
                 <Projects />
+                <Divider />
+                <Education />
                 <Divider />
                 <Contact
                     turnstileSiteKey={

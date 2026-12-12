@@ -1,7 +1,7 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import SectionHeading from "./utils/section-heading";
 
 const About = () => {

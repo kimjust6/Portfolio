@@ -4,7 +4,7 @@ import sendEmail from "@/actions/send-email";
 import getErrorMessage from "@/components/utils/errorHandler";
 import { collectClientAnalytics } from "@/lib/contact-analytics";
 import { socialLinks } from "@/lib/social-links";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { useState } from "react";
 import SectionHeading from "./utils/section-heading";
 import SubmitBtn from "./utils/submit-btn";
