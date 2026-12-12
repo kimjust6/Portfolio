@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import ThemeContextProvider from "./context/theme-context";
+import MotionProvider from "@/components/utils/motion-provider";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -53,7 +54,9 @@ export default function RootLayout({
                     }}
                 />
                 <div className="relative z-10">
-                    <ThemeContextProvider>{children}</ThemeContextProvider>
+                    <ThemeContextProvider>
+                        <MotionProvider>{children}</MotionProvider>
+                    </ThemeContextProvider>
                 </div>
                 <Analytics />
             </body>

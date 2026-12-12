@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { BsDownload, BsEye, BsEyeSlash, BsLock, BsX } from "react-icons/bs";
 import { AiOutlineLoading } from "react-icons/ai";
 import { downloadCv } from "@/lib/download-cv";
@@ -83,7 +84,7 @@ const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
                     aria-labelledby="cv-modal-title"
                 >
                     {/* Backdrop */}
-                    <motion.div
+                    <m.div
                         className="fixed inset-0 bg-black/60 backdrop-blur-sm"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
@@ -94,7 +95,7 @@ const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
                     />
 
                     {/* Modal Content */}
-                    <motion.div
+                    <m.div
                         className="relative z-10 w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900"
                         initial={{ opacity: 0, scale: 0.95, y: 15 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -188,7 +189,7 @@ const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
                                 </button>
                             </div>
                         </form>
-                    </motion.div>
+                    </m.div>
                 </div>
             )}
         </AnimatePresence>

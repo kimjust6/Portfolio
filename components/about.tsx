@@ -1,7 +1,7 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import SectionHeading from "./utils/section-heading";
 
 const About = () => {
@@ -14,7 +14,7 @@ const About = () => {
                 <SectionHeading>ABOUT ME</SectionHeading>
             </div>
 
-            <motion.p
+            <m.p
                 className="text-md mt-2 max-w-md text-center sm:mt-4 sm:max-w-3xl"
                 initial={{ y: 100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -22,8 +22,8 @@ const About = () => {
             >
                 My name is Justin and I'm a full stack developer who is
                 passionate about learning and solving problems.
-            </motion.p>
-            <motion.p
+            </m.p>
+            <m.p
                 className="text-md mt-2 max-w-md text-center sm:mt-4 sm:max-w-3xl"
                 initial={{ y: 100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -32,7 +32,7 @@ const About = () => {
                 Aside from programming, I enjoy rock climbing/bouldering and
                 watching films. Have a look around to learn about me and see
                 what projects I have been working on!
-            </motion.p>
+            </m.p>
         </section>
     );
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { links } from "@/lib/data";
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 type SectionName = (typeof links)[number]["name"];
 type ActiveSectionContextProviderProps = { children: React.ReactNode };
@@ -26,7 +26,11 @@ const ActiveSectionContextProvider = ({ children }: ActiveSectionContextProvider
     }, [timeOfLastClick]);
 
     useEffect(() => {
-        const handleScroll = () => {
+        let rafId: number | null = null;
+
+        const updateActiveSection = () => {
+            rafId = null;
+
             // Don't override a click-driven navigation for 1 second
             if (Date.now() - timeOfLastClickRef.current < 1000) return;
 
@@ -48,16 +52,29 @@ const ActiveSectionContextProvider = ({ children }: ActiveSectionContextProvider
             setActiveSection("Home");
         };
 
-        window.addEventListener("scroll", handleScroll, { passive: true });
-        handleScroll(); // sync on mount
+        const handleScroll = () => {
+            if (rafId !== null) return;
+            rafId = window.requestAnimationFrame(updateActiveSection);
+        };
 
-        return () => window.removeEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        updateActiveSection(); // sync on mount
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            if (rafId !== null) {
+                window.cancelAnimationFrame(rafId);
+            }
+        };
     }, []); // stable – uses ref for timeOfLastClick
 
+    const value = useMemo(
+        () => ({ activeSection, setActiveSection, timeOfLastClick, setTimeOfLastClick }),
+        [activeSection, timeOfLastClick]
+    );
+
     return (
-        <ActiveSectionContext.Provider
-            value={{ activeSection, setActiveSection, timeOfLastClick, setTimeOfLastClick }}
-        >
+        <ActiveSectionContext.Provider value={value}>
             {children}
         </ActiveSectionContext.Provider>
     );

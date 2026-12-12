@@ -136,24 +136,49 @@ export default function TurnstileWidget({
 
     useEffect(() => {
         let cancelled = false;
+        let observer: IntersectionObserver | null = null;
 
-        loadTurnstileScript()
-            .then(() => {
-                if (cancelled || widgetIdRef.current !== null) {
-                    return;
-                }
-                renderWidget(themeRef.current);
-            })
-            .catch(() => {
-                if (!cancelled) {
-                    onErrorRef.current?.(
-                        "Could not load bot protection. Please check your connection and try again."
-                    );
-                }
-            });
+        const initWidget = () => {
+            loadTurnstileScript()
+                .then(() => {
+                    if (cancelled || widgetIdRef.current !== null) {
+                        return;
+                    }
+                    renderWidget(themeRef.current);
+                })
+                .catch(() => {
+                    if (!cancelled) {
+                        onErrorRef.current?.(
+                            "Could not load bot protection. Please check your connection and try again."
+                        );
+                    }
+                });
+        };
+
+        const container = containerRef.current;
+        if (
+            container &&
+            typeof IntersectionObserver !== "undefined" &&
+            !window.turnstile
+        ) {
+            observer = new IntersectionObserver(
+                (entries) => {
+                    if (entries.some((entry) => entry.isIntersecting)) {
+                        observer?.disconnect();
+                        observer = null;
+                        initWidget();
+                    }
+                },
+                { rootMargin: "400px" }
+            );
+            observer.observe(container);
+        } else {
+            initWidget();
+        }
 
         return () => {
             cancelled = true;
+            observer?.disconnect();
             if (widgetIdRef.current !== null && window.turnstile) {
                 window.turnstile.remove(widgetIdRef.current);
                 widgetIdRef.current = null;

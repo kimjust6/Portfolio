@@ -1,7 +1,7 @@
 "use client";
 
 import { useTheme } from "@/app/context/theme-context";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -36,11 +36,11 @@ function ProjectActionLink({
         variant === "primary" ? "button_primary" : "button_secondary";
 
     return (
-        <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+        <m.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>
             <Link className={`sm:w-44 ${buttonClass}`} target="_blank" href={href}>
                 {children}
             </Link>
-        </motion.div>
+        </m.div>
     );
 }
 
@@ -56,13 +56,12 @@ export function ProjectCard({ project }: { project: Project }) {
                     <div>
                         {project.carouselImage[0]?.image && (
                             <Image
-                                priority={true}
                                 className="rounded-t-xl"
                                 alt={project.carouselImage[0].alt}
                                 src={project.carouselImage[0].image}
-                                width={0}
-                                height={0}
-                                sizes="100%"
+                                width={576}
+                                height={324}
+                                sizes="(max-width: 640px) calc(100vw - 2rem), 576px"
                                 style={{ width: "100%", height: "auto" }}
                             />
                         )}

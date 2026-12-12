@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { FaPaperPlane } from "react-icons/fa";
 import { AiOutlineLoading } from "react-icons/ai";
 import { FcCheckmark } from "react-icons/fc";
@@ -10,7 +10,7 @@ import { useFormStatus } from "react-dom";
 function SubmitBtn({ emailSent }: { emailSent: boolean }) {
     const { pending } = useFormStatus();
     return (
-        <motion.button
+        <m.button
             disabled={emailSent || pending}
             className="button_primary group mt-2"
             whileHover={{ scale: emailSent || pending ? 1 : 1.04 }}
@@ -37,7 +37,7 @@ function SubmitBtn({ emailSent }: { emailSent: boolean }) {
                     />
                 </>
             )}
-        </motion.button>
+        </m.button>
     );
 }
 

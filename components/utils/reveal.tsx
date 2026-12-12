@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import type { ReactNode } from "react";
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 
 const Reveal = ({ index, children, className }: Props) => {
     return (
-        <motion.div
+        <m.div
             variants={{
                 hidden: { opacity: 0, y: 75 },
                 visible: { opacity: 1, y: 0 },
@@ -24,7 +24,7 @@ const Reveal = ({ index, children, className }: Props) => {
             className={cn(className)}
         >
             {children}
-        </motion.div>
+        </m.div>
     );
 };
 

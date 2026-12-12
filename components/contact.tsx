@@ -4,7 +4,7 @@ import sendEmail from "@/actions/send-email";
 import getErrorMessage from "@/components/utils/errorHandler";
 import { collectClientAnalytics } from "@/lib/contact-analytics";
 import { socialLinks } from "@/lib/social-links";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { useState } from "react";
 import SectionHeading from "./utils/section-heading";
 import SubmitBtn from "./utils/submit-btn";
@@ -32,7 +32,7 @@ const Contact = ({
                 <SectionHeading>CONTACT ME</SectionHeading>
             </div>
 
-            <motion.p
+            <m.p
                 className="mt-2 px-4 text-sm text-gray-700 dark:text-gray-400"
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -47,8 +47,8 @@ const Contact = ({
                     {socialLinks.email.replace(/^mailto:/, "")}
                 </a>{" "}
                 or through the form below.
-            </motion.p>
-            <motion.form
+            </m.p>
+            <m.form
                 action={async (formData) => {
                     setErrorMessage("");
                     if (turnstileSiteKey && !turnstileToken) {
@@ -145,7 +145,7 @@ const Contact = ({
                     )}
                     <SubmitBtn emailSent={emailSent} />
                 </div>
-            </motion.form>
+            </m.form>
         </section>
     );
 };

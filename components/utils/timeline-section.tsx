@@ -76,11 +76,11 @@ export default function TimelineSection({
                                 <p className="text-md !mb-2 !mt-0 text-gray-700 dark:text-gray-400">
                                     {item.location}
                                 </p>
-                                {item.description.map((entry, descIndex) => (
-                                    <Reveal key={descIndex}>
-                                        <li>{entry}</li>
-                                    </Reveal>
-                                ))}
+                                <ul className="list-disc pl-4">
+                                    {item.description.map((entry, descIndex) => (
+                                        <li key={descIndex}>{entry}</li>
+                                    ))}
+                                </ul>
                             </VerticalTimelineElement>
                         </Reveal>
                     ))}
