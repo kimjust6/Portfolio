@@ -1,7 +1,5 @@
 /* eslint-disable react/no-unescaped-entities */
-"use client";
-
-import * as m from "motion/react-m";
+import Reveal from "./utils/reveal";
 import SectionHeading from "./utils/section-heading";
 
 const About = () => {
@@ -14,25 +12,19 @@ const About = () => {
                 <SectionHeading>ABOUT ME</SectionHeading>
             </div>
 
-            <m.p
-                className="text-md mt-2 max-w-md text-center sm:mt-4 sm:max-w-3xl"
-                initial={{ y: 100, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ type: "spring", delay: 0.2, duration: 0.2 }}
-            >
-                My name is Justin and I'm a full stack developer who is
-                passionate about learning and solving problems.
-            </m.p>
-            <m.p
-                className="text-md mt-2 max-w-md text-center sm:mt-4 sm:max-w-3xl"
-                initial={{ y: 100, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ type: "spring", delay: 0.25, duration: 0.25 }}
-            >
-                Aside from programming, I enjoy rock climbing/bouldering and
-                watching films. Have a look around to learn about me and see
-                what projects I have been working on!
-            </m.p>
+            <Reveal index={1}>
+                <p className="text-md mt-2 max-w-md text-center sm:mt-4 sm:max-w-3xl">
+                    My name is Justin and I'm a full stack developer who is
+                    passionate about learning and solving problems.
+                </p>
+            </Reveal>
+            <Reveal index={2}>
+                <p className="text-md mt-2 max-w-md text-center sm:mt-4 sm:max-w-3xl">
+                    Aside from programming, I enjoy rock climbing/bouldering and
+                    watching films. Have a look around to learn about me and see
+                    what projects I have been working on!
+                </p>
+            </Reveal>
         </section>
     );
 };
