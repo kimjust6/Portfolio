@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { personJsonLd, siteMetadata, structuredDataJsonLd } from "../seo.ts";
+import {
+    buildManifest,
+    buildSiteMetadata,
+    buildStructuredDataJsonLd,
+    buildViewport,
+    personJsonLd,
+} from "../seo.ts";
 import { siteConfig } from "../site-config.ts";
 
 describe("SEO and Open Graph metadata", () => {
@@ -10,9 +16,10 @@ describe("SEO and Open Graph metadata", () => {
     });
 
     it("configures title template, canonical URL, and rich snippet robots", () => {
+        const siteMetadata = buildSiteMetadata();
         assert.deepEqual(siteMetadata.title, {
             default: siteConfig.title,
-            template: `%s | ${siteConfig.author.name}`,
+            template: siteConfig.titleTemplate,
         });
         assert.equal(siteMetadata.alternates?.canonical, "/");
         assert.equal(
@@ -32,6 +39,7 @@ describe("SEO and Open Graph metadata", () => {
     });
 
     it("keeps Open Graph and Twitter metadata consistent", () => {
+        const siteMetadata = buildSiteMetadata();
         const og = siteMetadata.openGraph as Record<string, unknown>;
         const twitter = siteMetadata.twitter as Record<string, unknown>;
 
@@ -46,14 +54,33 @@ describe("SEO and Open Graph metadata", () => {
         assert.equal(twitter.description, siteConfig.description);
     });
 
-    it("builds valid Schema.org JSON-LD graph for Person, WebSite, and ProfilePage", () => {
+    it("builds valid Schema.org JSON-LD graph for Person, WebSite, ProfilePage, and Projects", () => {
+        const structuredDataJsonLd = buildStructuredDataJsonLd();
         assert.equal(personJsonLd["@type"], "Person");
         assert.equal(personJsonLd.name, siteConfig.author.name);
+        assert.equal(personJsonLd.worksFor.name, siteConfig.author.worksFor);
+        assert.equal(
+            personJsonLd.homeLocation.address.addressLocality,
+            siteConfig.author.location.locality
+        );
 
         assert.equal(structuredDataJsonLd["@context"], "https://schema.org");
         const types = structuredDataJsonLd["@graph"].map(
             (node) => node["@type"]
         );
-        assert.deepEqual(types, ["Person", "WebSite", "ProfilePage"]);
+        assert.deepEqual(types, ["Person", "WebSite", "ProfilePage", "ItemList"]);
+    });
+
+    it("builds viewport and manifest from siteConfig", () => {
+        const viewport = buildViewport();
+        const manifest = buildManifest();
+
+        assert.deepEqual(viewport.themeColor, [
+            { media: "(prefers-color-scheme: light)", color: siteConfig.theme.light },
+            { media: "(prefers-color-scheme: dark)", color: siteConfig.theme.dark },
+        ]);
+        assert.equal(manifest.name, siteConfig.name);
+        assert.equal(manifest.short_name, siteConfig.shortName);
+        assert.equal(manifest.theme_color, siteConfig.theme.dark);
     });
 });

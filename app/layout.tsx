@@ -1,5 +1,10 @@
 import "@/app/styles/globals.css";
-import { siteMetadata, structuredDataJsonLd } from "@/lib/seo";
+import {
+    buildSiteMetadata,
+    buildStructuredDataJsonLd,
+    buildViewport,
+} from "@/lib/seo";
+import { siteConfig } from "@/lib/site-config";
 import { Analytics } from "@vercel/analytics/react";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
@@ -8,15 +13,13 @@ import MotionProvider from "@/components/utils/motion-provider";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata: Metadata = siteMetadata;
+export function generateMetadata(): Metadata {
+    return buildSiteMetadata();
+}
 
-export const viewport: Viewport = {
-    themeColor: [
-        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-        { media: "(prefers-color-scheme: dark)", color: "#030712" },
-    ],
-    colorScheme: "dark light",
-};
+export function generateViewport(): Viewport {
+    return buildViewport();
+}
 
 const themeInitScript = `
 try {
@@ -42,10 +45,9 @@ export default function RootLayout({
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
-                        __html: JSON.stringify(structuredDataJsonLd).replace(
-                            /</g,
-                            "\\u003c"
-                        ),
+                        __html: JSON.stringify(
+                            buildStructuredDataJsonLd()
+                        ).replace(/</g, "\\u003c"),
                     }}
                 />
             </head>
@@ -55,7 +57,7 @@ export default function RootLayout({
                 <div
                     className="absolute inset-0 z-0 pointer-events-none hidden dark:block"
                     style={{
-                        backgroundColor: '#030712',
+                        backgroundColor: siteConfig.theme.dark,
                         backgroundImage: `
                             radial-gradient(circle at 25% 25%, #151515 0.5px, transparent 1px),
                             radial-gradient(circle at 75% 75%, #0d0d0d 0.5px, transparent 1px)

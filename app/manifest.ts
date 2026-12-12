@@ -1,21 +1,6 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/site-config";
+import { buildManifest } from "@/lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
-    return {
-        name: siteConfig.name,
-        short_name: siteConfig.author.name,
-        description: siteConfig.description,
-        start_url: "/",
-        display: "standalone",
-        background_color: "#030712",
-        theme_color: "#030712",
-        icons: [
-            {
-                src: "/favicon.ico",
-                sizes: "any",
-                type: "image/x-icon",
-            },
-        ],
-    };
+    return buildManifest();
 }
