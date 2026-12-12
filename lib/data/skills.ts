@@ -17,9 +17,9 @@ export const skillsData = [
     {
         title: "Frontend Development",
         skills: [
-            { name: "Next.js", svg: next },
             { name: "React", svg: react },
-            { name: "Typescript", svg: typescript },
+            { name: "TypeScript", svg: typescript },
+            { name: "Next.js", svg: next },
         ],
     },
     {

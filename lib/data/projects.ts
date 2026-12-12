@@ -153,7 +153,6 @@ export const projectsData = [
         title: "Personal Blog",
         tech: [
             "Vue.js",
-            "Petite-vue",
             "PocketPages",
             "Pocketbase (SQLite)",
             "Tailwind",
