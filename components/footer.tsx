@@ -42,7 +42,7 @@ const socialLinks: {
 const Footer = () => {
     return (
         <footer className="bg-amber-200/95 bg-clip-padding py-10 opacity-80 dark:bg-gray-800">
-            <div className="h-0 w-100 bg-gray-200 dark:bg-gray-600"></div>
+            <div className="h-0 w-full bg-gray-200 dark:bg-gray-600"></div>
             <div className="container mx-auto px-4">
                 <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
                     {/* Branding / Copyright */}

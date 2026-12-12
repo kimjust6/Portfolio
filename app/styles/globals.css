@@ -5,6 +5,11 @@ html {
     --scroll-behavior: smooth !important;
     scroll-behavior: smooth !important;
     --line-color: #d1d5db;
+    overflow-x: clip;
+}
+
+body {
+    overflow-x: clip;
 }
 
 .button_primary {

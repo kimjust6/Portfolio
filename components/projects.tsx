@@ -8,8 +8,8 @@ const Projects = () => {
             <div className="mb-10">
                 <SectionHeading>MY PROJECTS</SectionHeading>
             </div>
-            <div className="flex w-screen items-center justify-center">
-                <div className="flex w-screen max-w-7xl flex-1 flex-col items-center xl:block xl:columns-2">
+            <div className="flex w-full items-center justify-center">
+                <div className="flex w-full max-w-7xl flex-1 flex-col items-center xl:block xl:columns-2">
                     <ProjectList projects={projectsData} />
                 </div>
             </div>

@@ -7,7 +7,7 @@ const Skills = () => {
     return (
         <section
             id="skills"
-            className="flex w-screen scroll-m-28 flex-col items-center justify-center"
+            className="flex w-full scroll-m-28 flex-col items-center justify-center"
         >
             <div className="mb-8">
                 <SectionHeading>MY Skills</SectionHeading>

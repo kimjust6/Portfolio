@@ -1,17 +1,16 @@
 "use client";
 
 import { useActiveSection } from "@/app/context/active-section-context";
+import { scrollToSection } from "@/lib/scroll-to-section";
 import * as m from "motion/react-m";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { BsDownload, BsEnvelope } from "react-icons/bs";
 
 const CvModal = dynamic(() => import("./cv-modal"), { ssr: false });
 
 export default function IntroActions() {
-    const router = useRouter();
-    const { setActiveSection } = useActiveSection();
+    const { setActiveSection, setTimeOfLastClick } = useActiveSection();
     const [isCvModalOpen, setIsCvModalOpen] = useState(false);
     const [hasOpenedCvModal, setHasOpenedCvModal] = useState(false);
 
@@ -22,8 +21,9 @@ export default function IntroActions() {
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => {
-                    router.push("#contact");
                     setActiveSection("Contact");
+                    setTimeOfLastClick(Date.now());
+                    scrollToSection("#contact");
                 }}
             >
                 Contact Me{" "}

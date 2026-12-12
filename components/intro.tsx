@@ -8,9 +8,9 @@ import Reveal from "./utils/reveal";
 
 const Intro = () => {
     return (
-        <section id="home" className="scroll-m-28">
+        <section id="home" className="pt-24 sm:pt-36">
             <Reveal className="flex items-center justify-center" index={0}>
-                <div className="relative mt-24 sm:mt-36">
+                <div className="relative">
                     {/* Organic blob portrait */}
                     <div className="relative h-60 w-56 overflow-hidden rounded-[58%_42%_54%_46%/44%_52%_48%_56%] shadow-sm sm:h-64 sm:w-60">
                         <Image

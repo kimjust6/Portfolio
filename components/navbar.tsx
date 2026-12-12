@@ -2,18 +2,25 @@
 
 import { useActiveSection } from "@/app/context/active-section-context";
 import { links } from "@/lib/data";
+import { scrollToSection } from "@/lib/scroll-to-section";
 import clsx from "clsx";
 import * as m from "motion/react-m";
 import Link from "next/link";
+import { useRef } from "react";
 import ThemeToggle from "./theme-toggle";
 
 const Navigation = () => {
     const { activeSection, setActiveSection, setTimeOfLastClick } =
         useActiveSection();
+    const navBarRef = useRef<HTMLDivElement>(null);
 
     return (
-        <nav className="flex w-screen flex-row justify-center">
-            <div className="fixed z-100 flex w-screen flex-wrap items-center justify-center rounded-md border border-amber-300 bg-amber-200/95 bg-clip-padding px-4 py-1 text-lg opacity-95 shadow-md shadow-gray-300 backdrop-blur-lg sm:py-2 lg:mt-6 lg:w-fit lg:bg-amber-200/80 lg:shadow-lg dark:border-gray-600 dark:bg-gray-800 dark:shadow-none gap-1">
+        <nav className="flex w-full flex-row justify-center">
+            <div
+                ref={navBarRef}
+                data-navbar-pill
+                className="fixed z-100 flex w-full flex-wrap items-center justify-center rounded-md border border-amber-300 bg-amber-200/95 bg-clip-padding px-4 py-1 text-lg opacity-95 shadow-md shadow-gray-300 backdrop-blur-lg sm:py-2 lg:mt-6 lg:w-fit lg:bg-amber-200/80 lg:shadow-lg dark:border-gray-600 dark:bg-gray-800 dark:shadow-none gap-1"
+            >
                 <m.span
                     className="mr-4 lg:hidden"
                     initial={{ y: -100, opacity: 0 }}
@@ -40,10 +47,14 @@ const Navigation = () => {
                                                 activeSection === link.name,
                                         }
                                     )}
-                                    onClick={() => {
+                                    onClick={(e) => {
+                                        e.preventDefault();
                                         setActiveSection(link.name);
-                                        const time = Date.now();
-                                        setTimeOfLastClick(time);
+                                        setTimeOfLastClick(Date.now());
+                                        scrollToSection(
+                                            link.hash,
+                                            navBarRef.current
+                                        );
                                     }}
                                 >
                                     {link.name}

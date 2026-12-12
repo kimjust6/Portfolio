@@ -26,7 +26,7 @@ const Contact = ({
     return (
         <section
             id="contact"
-            className="flex min-h-[40em] w-screen scroll-m-28 flex-col items-center text-center sm:min-h-[48em]"
+            className="flex min-h-[40em] w-full scroll-m-28 flex-col items-center text-center sm:min-h-[48em]"
         >
             <div>
                 <SectionHeading>CONTACT ME</SectionHeading>
