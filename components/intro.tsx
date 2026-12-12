@@ -10,14 +10,25 @@ const Intro = () => {
     return (
         <section id="home" className="scroll-m-28">
             <Reveal className="flex items-center justify-center" index={0}>
-                <Image
-                    priority
-                    className="mt-24 rounded-xl border-4 border-zinc-100 shadow-sm shadow-zinc-800 sm:mt-36"
-                    src="https://i.imgur.com/R4NkK6G.jpg"
-                    width={200}
-                    height={300}
-                    alt="Justin Kim, Full Stack Developer"
-                />
+                <div className="relative mt-24 sm:mt-36">
+                    {/* Organic blob portrait */}
+                    <div className="relative h-60 w-56 overflow-hidden rounded-[58%_42%_54%_46%/44%_52%_48%_56%] shadow-sm sm:h-64 sm:w-60">
+                        <Image
+                            priority
+                            className="h-full w-full object-cover object-top"
+                            src="https://i.imgur.com/R4NkK6G.jpg"
+                            width={240}
+                            height={256}
+                            alt="Justin Kim, Full Stack Developer"
+                        />
+                    </div>
+
+                    {/* Offset organic outline */}
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -inset-1.5 z-10 -translate-x-1 translate-y-1 -rotate-6 rounded-[46%_54%_44%_56%/56%_44%_56%_44%] border border-zinc-800/80 dark:border-yellow-200/70"
+                    />
+                </div>
             </Reveal>
             <div className="flex w-full justify-center">
                 <div className="max-w-xs text-center sm:max-w-2xl">
