@@ -33,12 +33,12 @@ const Intro = () => {
                     src="https://i.imgur.com/R4NkK6G.jpg"
                     width={200}
                     height={300}
-                    alt="head shot"
+                    alt="Justin Kim, Full Stack Developer"
                 />
             </m.div>
             <div className="flex w-full justify-center">
                 <div className="max-w-xs text-center sm:max-w-2xl">
-                    <m.p
+                    <m.h1
                         initial={{ y: 100, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{
@@ -65,7 +65,7 @@ const Intro = () => {
                             user centered{" "}
                         </span>{" "}
                         web applications.
-                    </m.p>
+                    </m.h1>
                     <m.div
                         className="flex flex-col items-center justify-center gap-3 sm:min-w-96 sm:flex-row sm:gap-4"
                         initial={{ y: 100, opacity: 0 }}

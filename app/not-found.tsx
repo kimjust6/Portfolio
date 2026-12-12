@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AiFillHome } from "react-icons/ai";
+
+export const metadata: Metadata = {
+    title: "Page Not Found",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default function Professional404() {
     return (

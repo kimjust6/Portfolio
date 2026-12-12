@@ -1,7 +1,7 @@
 import "@/app/styles/globals.css";
-import { personJsonLd, siteMetadata } from "@/lib/seo";
+import { siteMetadata, structuredDataJsonLd } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import ThemeContextProvider from "./context/theme-context";
 import MotionProvider from "@/components/utils/motion-provider";
@@ -9,6 +9,14 @@ import MotionProvider from "@/components/utils/motion-provider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = siteMetadata;
+
+export const viewport: Viewport = {
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+        { media: "(prefers-color-scheme: dark)", color: "#030712" },
+    ],
+    colorScheme: "dark light",
+};
 
 const themeInitScript = `
 try {
@@ -34,7 +42,10 @@ export default function RootLayout({
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
-                        __html: JSON.stringify(personJsonLd),
+                        __html: JSON.stringify(structuredDataJsonLd).replace(
+                            /</g,
+                            "\\u003c"
+                        ),
                     }}
                 />
             </head>
