@@ -8,11 +8,11 @@ import Reveal from "./utils/reveal";
 
 const Intro = () => {
     return (
-        <section id="home" className="pt-24 sm:pt-36">
+        <section id="home" className="pt-26 sm:pt-36">
             <Reveal className="flex items-center justify-center" index={0}>
                 <div className="relative">
                     {/* Organic blob portrait */}
-                    <div className="relative h-60 w-56 overflow-hidden rounded-[58%_42%_54%_46%/44%_52%_48%_56%] shadow-sm sm:h-64 sm:w-60">
+                    <div className="relative h-56 w-52 overflow-hidden rounded-[58%_42%_54%_46%/44%_52%_48%_56%] shadow-sm sm:h-64 sm:w-60">
                         <Image
                             priority
                             className="h-full w-full object-cover object-top"
@@ -31,9 +31,9 @@ const Intro = () => {
                 </div>
             </Reveal>
             <div className="flex w-full justify-center">
-                <div className="max-w-xs text-center sm:max-w-2xl">
+                <div className="max-w-sm px-4 text-center sm:max-w-2xl sm:px-0">
                     <Reveal index={1}>
-                        <h1 className="my-10 font-sans text-2xl sm:text-3xl">
+                        <h1 className="my-7 font-sans text-2xl leading-snug sm:my-10 sm:text-3xl">
                             I'm{" "}
                             <span className="font-bold dark:text-yellow-400">
                                 Justin

@@ -36,18 +36,18 @@ export default function TimelineSection({
     return (
         <section
             id={id}
-            className="m-4 flex scroll-m-28 flex-col items-center sm:mx-8"
+            className="mx-1.5 my-4 flex scroll-m-28 flex-col items-center sm:mx-8"
         >
             <div className="mb-4">
                 <SectionHeading>{heading}</SectionHeading>
             </div>
-            <div className={containerClassName}>
+            <div className={`mobile-timeline w-full ${containerClassName ?? ""}`}>
                 <VerticalTimeline lineColor="" layout="1-column-left">
                     {items.map((item, index) => (
                         <Reveal
                             index={index}
                             key={item.company + item.date}
-                            className="mb-4 p-1"
+                            className="mb-4 sm:p-1"
                         >
                             <VerticalTimelineElement
                                 visible={true}

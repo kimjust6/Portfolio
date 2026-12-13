@@ -77,3 +77,47 @@ html:not(.dark) .background {
         }
     }
 }
+
+/* Align timeline cards and arrows with the icon and main title */
+.mobile-timeline .vertical-timeline-element-content {
+    top: -10px;
+}
+
+.mobile-timeline .vertical-timeline-element-content-arrow {
+    top: 23px;
+}
+
+/* Compact timeline spacing on mobile so cards have more horizontal room */
+@media (max-width: 639px) {
+    .mobile-timeline .vertical-timeline {
+        width: 100%;
+        padding: 1rem 0;
+    }
+
+    .mobile-timeline .vertical-timeline::before {
+        left: 14px;
+    }
+
+    .mobile-timeline .vertical-timeline-element-icon {
+        width: 32px;
+        height: 32px;
+        left: 0;
+    }
+
+    .mobile-timeline .vertical-timeline-element-icon svg {
+        width: 18px;
+        height: 18px;
+        margin-left: -9px;
+        margin-top: -9px;
+    }
+
+    .mobile-timeline .vertical-timeline-element-content {
+        top: -12px;
+        margin-left: 44px;
+        padding: 0.875rem 0.875rem 0.875rem 1.125rem !important;
+    }
+
+    .mobile-timeline .vertical-timeline-element-content-arrow {
+        top: 21px;
+    }
+}
